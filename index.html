@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Salud</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Globo flotante de accesibilidad (A+, A-, Modo) -->
+  <div id="toast-accesibilidad" class="speech-bubble floating-bubble" role="status" aria-live="polite">
+    Modo ajustado
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="#inicio" class="brand" data-view="inicio">Conecta Salud</a>
+
+      <button class="hamburger" id="hamburger-btn" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-wrapper" id="nav-wrapper">
+        <nav class="main-nav" aria-label="Navegación principal">
+          <button class="nav-link active" data-view="inicio">Inicio</button>
+          <button class="nav-link" data-view="clinicas">Clínicas</button>
+          <button class="nav-link" data-view="citas">Citas</button>
+        </nav>
+
+        <div class="accessibility-controls" aria-label="Controles de accesibilidad">
+          <button type="button" class="acc-btn" id="btn-font-inc" title="Aumentar tamaño de texto">A+</button>
+          <button type="button" class="acc-btn" id="btn-font-dec" title="Disminuir tamaño de texto">A-</button>
+
+          <div class="mode-dropdown">
+            <button type="button" class="acc-btn mode-toggle" id="btn-mode-toggle" aria-expanded="false">
+              Modo <span class="arrow">▾</span>
+            </button>
+            <ul class="mode-menu" id="mode-menu" role="menu">
+              <li><button type="button" data-theme="normal" class="active-mode">Normal</button></li>
+              <li><button type="button" data-theme="colorblind">Daltónico</button></li>
+              <li><button type="button" data-theme="dark">Oscuro</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-content">
+
+    <!-- ==================== VISTA 3: INICIO (Accesibilidad y bienvenida) ==================== -->
+    <section id="view-inicio" class="view-section active" aria-labelledby="titulo-inicio">
+      <h1 id="titulo-inicio" class="section-title">Inicio</h1>
+
+      <div class="inicio-grid">
+        <div class="inicio-text">
+          <p class="lead-text">
+            Somos una plataforma que te ayuda a conectar con distintas clínicas para que elijas la que se adecúe a tus horarios y necesidades.
+          </p>
+          <p class="tutorial-prompt">
+            Si te gustaría un pequeño recorrido entre las opciones de la web da click en
+            <button type="button" id="btn-start-tutorial" class="link-action">Iniciar tutorial</button>.
+          </p>
+
+          <!-- Caja interactiva del tutorial guiado -->
+          <div id="tutorial-box" class="tutorial-box hidden" role="region" aria-live="polite">
+            <div class="tutorial-header">
+              <strong id="tutorial-step-title">Paso 1 de 3: Accesibilidad Visual</strong>
+              <button type="button" id="btn-close-tutorial" class="close-btn" aria-label="Cerrar tutorial">✕</button>
+            </div>
+            <p id="tutorial-step-desc">
+              Usa los botones <strong>A+</strong> y <strong>A-</strong> en la barra superior para agrandar o reducir el texto, o cambia a <strong>Modo Daltónico / Oscuro</strong>.
+            </p>
+            <div class="tutorial-actions">
+              <button type="button" id="btn-prev-step" class="btn-secondary" disabled>Anterior</button>
+              <button type="button" id="btn-next-step" class="btn-primary">Siguiente</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="inicio-visual">
+          <div class="hero-card" aria-label="Panel informativo de salud accesible">
+            <div class="hero-badge">Atención rápida y clara</div>
+            <h2>Tu salud sin complicaciones</h2>
+            <ul>
+              <li>✓ Compara costos, horarios y disponibilidad en segundos.</li>
+              <li>✓ Formularios simples con explicación transparente de tus datos.</li>
+              <li>✓ Lectura adaptable para cualquier condición visual.</li>
+            </ul>
+            <div class="hero-cta-group">
+              <button type="button" class="btn-primary" data-jump="clinicas">Explorar Clínicas</button>
+              <button type="button" class="btn-secondary" data-jump="citas">Agendar Cita</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 1: CLÍNICAS (Comparación rápida) ==================== -->
+    <section id="view-clinicas" class="view-section" aria-labelledby="titulo-clinicas">
+      <h1 id="titulo-clinicas" class="section-title">Clínicas</h1>
+
+      <div class="clinicas-carousel" id="clinicas-grid">
+        <!-- Clínica 1 -->
+        <article class="clinic-card" data-clinic="Clínica San Gabriel">
+          <div class="clinic-image-box">
+            <label class="checkbox-corner" title="Seleccionar Clínica 1 para comparar">
+              <input type="checkbox" class="clinic-checkbox" value="0" />
+              <span class="checkmark"></span>
+            </label>
+            <div class="clinic-placeholder-art">
+              <span class="clinic-tag">Sede Centro</span>
+              <strong>Clínica 1</strong>
+            </div>
+          </div>
+          <div class="clinic-info">
+            <h2>Clínica 1 — San Gabriel</h2>
+            <p>→ <strong>Horarios:</strong> Lun - Sáb: 7:00 am - 9:00 pm</p>
+            <p>→ <strong>Dirección:</strong> Av. La Marina 1420, San Miguel</p>
+            <p>→ <strong>Consulta:</strong> S/ 65 | <strong>Espera:</strong> ~15 min</p>
+          </div>
+        </article>
+
+        <!-- Clínica 2 -->
+        <article class="clinic-card" data-clinic="Clínica Monte Sur">
+          <div class="clinic-image-box">
+            <label class="checkbox-corner" title="Seleccionar Clínica 2 para comparar">
+              <input type="checkbox" class="clinic-checkbox" value="1" />
+              <span class="checkmark"></span>
+            </label>
+            <div class="clinic-placeholder-art">
+              <span class="clinic-tag">Atención Express</span>
+              <strong>Clínica 2</strong>
+            </div>
+          </div>
+          <div class="clinic-info">
+            <h2>Clínica 2 — Monte Sur</h2>
+            <p>→ <strong>Horarios:</strong> Lun - Dom: 24 horas</p>
+            <p>→ <strong>Dirección:</strong> Av. Javier Prado Este 3210</p>
+            <p>→ <strong>Consulta:</strong> S/ 85 | <strong>Espera:</strong> ~10 min</p>
+          </div>
+        </article>
+
+        <!-- Clínica 3 -->
+        <article class="clinic-card" data-clinic="Clínica Vida Salud">
+          <div class="clinic-image-box">
+            <label class="checkbox-corner" title="Seleccionar Clínica 3 para comparar">
+              <input type="checkbox" class="clinic-checkbox" value="2" />
+              <span class="checkmark"></span>
+            </label>
+            <div class="clinic-placeholder-art">
+              <span class="clinic-tag">Tarifa Económica</span>
+              <strong>Clínica 3</strong>
+            </div>
+          </div>
+          <div class="clinic-info">
+            <h2>Clínica 3 — Vida Salud</h2>
+            <p>→ <strong>Horarios:</strong> Lun - Vie: 8:00 am - 7:00 pm</p>
+            <p>→ <strong>Dirección:</strong> Jr. Bolívar 458, Pueblo Libre</p>
+            <p>→ <strong>Consulta:</strong> S/ 50 | <strong>Espera:</strong> ~25 min</p>
+          </div>
+        </article>
+
+        <!-- Clínica 4 (visible parcialmente en el boceto para sugerir desplazamiento) -->
+        <article class="clinic-card" data-clinic="Clínica Norte Plus">
+          <div class="clinic-image-box">
+            <label class="checkbox-corner" title="Seleccionar Clínica 4 para comparar">
+              <input type="checkbox" class="clinic-checkbox" value="3" />
+              <span class="checkmark"></span>
+            </label>
+            <div class="clinic-placeholder-art">
+              <span class="clinic-tag">Especialidades</span>
+              <strong>Clínica 4</strong>
+            </div>
+          </div>
+          <div class="clinic-info">
+            <h2>Clínica 4 — Norte Plus</h2>
+            <p>→ <strong>Horarios:</strong> Lun - Sáb: 6:30 am - 8:30 pm</p>
+            <p>→ <strong>Dirección:</strong> Av. Universitaria 2105</p>
+            <p>→ <strong>Consulta:</strong> S/ 70 | <strong>Espera:</strong> ~15 min</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="clinicas-footer-bar">
+        <p class="helper-instruction">
+          Selecciona las casillas superiores en cada imagen para comparar detalles
+        </p>
+
+        <div class="compare-action-wrapper">
+          <div id="bubble-comparar" class="speech-bubble bubble-top-right" role="status" aria-live="polite">
+            Comparación en curso
+          </div>
+          <button type="button" id="btn-comparar" class="btn-primary btn-large">Comparar</button>
+        </div>
+      </div>
+
+      <!-- Tabla dinámica de comparación -->
+      <div id="comparison-result" class="comparison-panel hidden" aria-live="polite">
+        <div class="comparison-panel-header">
+          <h2>Comparativa de Clínicas Seleccionadas</h2>
+          <button type="button" id="btn-close-compare" class="close-btn" aria-label="Cerrar tabla comparativa">✕</button>
+        </div>
+        <div class="table-responsive">
+          <table class="comparison-table" id="comparison-table">
+            <!-- Se llena por JS -->
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 2: CITAS (Claridad y confirmaciones) ==================== -->
+    <section id="view-citas" class="view-section" aria-labelledby="titulo-citas">
+      <h1 id="titulo-citas" class="section-title">Citas</h1>
+
+      <div class="citas-grid">
+        <!-- Columna izquierda: Guía y globo de confirmación -->
+        <div class="citas-guide">
+          <p class="guide-heading">Ingrese los datos en la parte derecha</p>
+
+          <details class="privacy-box" open>
+            <summary>→ Especificación de información necesaria</summary>
+            <ul class="privacy-list">
+              <li><strong>Nombres y Apellidos:</strong> Para registrar tu ficha médica y llamarte en sala de espera.</li>
+              <li><strong>Clínica:</strong> Para reservar el consultorio y especialista en la sede elegida.</li>
+              <li><strong>Horario (Fecha y Hora):</strong> Para asegurar disponibilidad sin filas innecesarias.</li>
+              <li><strong>Edad y Género:</strong> Para asignar el protocolo médico preventivo adecuado a tu perfil.</li>
+            </ul>
+          </details>
+
+          <!-- Globo de confirmación de cita (solo visible al confirmar) -->
+          <div id="bubble-cita" class="speech-bubble bubble-cita" role="status" aria-live="polite">
+            Cita confirmada: acérquese a la clínica en el horario establecido
+          </div>
+        </div>
+
+        <!-- Columna derecha: Formulario de citas -->
+        <form id="cita-form" class="citas-form" novalidate>
+          <div class="form-row">
+            <label for="nombres">Nombres</label>
+            <input type="text" id="nombres" name="nombres" placeholder="Ej. María Elena" required />
+          </div>
+
+          <div class="form-row">
+            <label for="apellidos">Apellidos</label>
+            <input type="text" id="apellidos" name="apellidos" placeholder="Ej. Torres Quispe" required />
+          </div>
+
+          <div class="form-row">
+            <label for="clinica-select">Clínica</label>
+            <select id="clinica-select" name="clinica" required>
+              <option value="">Seleccione una clínica...</option>
+              <option value="Clínica 1 - San Gabriel">Clínica 1 — San Gabriel (Av. La Marina)</option>
+              <option value="Clínica 2 - Monte Sur">Clínica 2 — Monte Sur (Av. Javier Prado)</option>
+              <option value="Clínica 3 - Vida Salud">Clínica 3 — Vida Salud (Jr. Bolívar)</option>
+              <option value="Clínica 4 - Norte Plus">Clínica 4 — Norte Plus (Av. Universitaria)</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label>Horario</label>
+            <div class="datetime-inputs">
+              <div class="date-group">
+                <input type="text" id="dia" maxlength="2" placeholder="DD" aria-label="Día" inputmode="numeric" required />
+                <span>/</span>
+                <input type="text" id="mes" maxlength="2" placeholder="MM" aria-label="Mes" inputmode="numeric" required />
+                <span>/</span>
+                <input type="text" id="anio" maxlength="4" placeholder="AAAA" aria-label="Año" inputmode="numeric" required />
+              </div>
+              <div class="time-group">
+                <input type="text" id="hora" maxlength="2" placeholder="HH" aria-label="Hora" inputmode="numeric" required />
+                <span>:</span>
+                <input type="text" id="minuto" maxlength="2" placeholder="MM" aria-label="Minutos" inputmode="numeric" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row dual-selects">
+            <div class="sub-field">
+              <label for="edad">Edad</label>
+              <select id="edad" name="edad" required>
+                <option value="">--</option>
+                <option value="18-29">18 - 29</option>
+                <option value="30-44">30 - 44</option>
+                <option value="45-59">45 - 59</option>
+                <option value="60+">60 o más</option>
+              </select>
+            </div>
+
+            <div class="sub-field">
+              <label for="genero">Género</label>
+              <select id="genero" name="genero" required>
+                <option value="">--</option>
+                <option value="Femenino">Femenino</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Otro / Prefiero no decir">Otro</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="form-error" class="error-msg" aria-live="assertive"></p>
+
+          <div class="form-submit-row">
+            <button type="submit" id="btn-confirmar-cita" class="btn-primary btn-large">Confirmar Cita</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>Conecta Salud</h3>
+        <p>Plataforma inclusiva de orientación, comparación y reserva de citas médicas en clínicas afiliadas.</p>
+        <p class="footer-contact">Central telefónica: (01) 555-0192 | Lun - Dom: 24h</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Ayuda y Soporte</h4>
+        <ul>
+          <li><a href="#inicio" data-jump="inicio">Guía de uso y tutorial</a></li>
+          <li><a href="#citas" data-jump="citas">Preguntas frecuentes sobre citas</a></li>
+          <li><a href="#clinicas" data-jump="clinicas">Red de clínicas afiliadas</a></li>
+          <li><a href="#accesibilidad" id="footer-acc-link">Opciones de accesibilidad</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal y Transparencia</h4>
+        <ul>
+          <li><a href="#terminos" class="legal-modal-trigger" data-doc="terminos">Términos y Condiciones</a></li>
+          <li><a href="#privacidad" class="legal-modal-trigger" data-doc="privacidad">Política de Privacidad de Datos</a></li>
+          <li>
+            <a href="#reclamaciones" class="legal-modal-trigger reclamaciones-badge" data-doc="reclamaciones">
+              📖 Libro de Reclamaciones
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Conecta Salud. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Modal ligero para Términos / Libro de Reclamaciones -->
+  <div id="info-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Información</h3>
+        <button type="button" id="modal-close" class="close-btn" aria-label="Cerrar ventana">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
