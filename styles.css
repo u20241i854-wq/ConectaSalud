@@ -1,0 +1,918 @@
+/* =========================================================
+   PALETA 60 - 30 - 10 Y VARIABLES DE ACCESIBILIDAD
+   ========================================================= */
+:root {
+  /* Regla 60 - 30 - 10 */
+  --bg-60: #D9F0FF;        /* 60% Fondo principal suave */
+  --surface-30: #A3D5FF;   /* 30% Header, tarjetas, contenedores, footer */
+  --accent-10: #83C9F4;    /* 10% Botones, bordes destacados, globos */
+
+  /* Contrastes legibles sobre tonos celestes */
+  --accent-strong: #2b7bb9;
+  --text-main: #0f2942;
+  --text-muted: #244766;
+  --border-color: #4a90c2;
+  --card-inner: #eef8ff;
+  --bubble-bg: #83C9F4;
+  --bubble-border: #1e5685;
+
+  /* Tamaño base escalable con A+ / A- */
+  --base-font-size: 16px;
+}
+
+/* MODO DALTÓNICO (Alto contraste, paleta segura azul/amarillo/negro) */
+body.theme-colorblind {
+  --bg-60: #f4f7fa;
+  --surface-30: #dbeafe;
+  --accent-10: #facc15;
+  --accent-strong: #1d4ed8;
+  --text-main: #000000;
+  --text-muted: #111827;
+  --border-color: #000000;
+  --card-inner: #ffffff;
+  --bubble-bg: #facc15;
+  --bubble-border: #000000;
+}
+
+/* MODO OSCURO */
+body.theme-dark {
+  --bg-60: #0d1b2a;
+  --surface-30: #1b263b;
+  --accent-10: #415a77;
+  --accent-strong: #83C9F4;
+  --text-main: #f0f7ff;
+  --text-muted: #cbd5e1;
+  --border-color: #83C9F4;
+  --card-inner: #152232;
+  --bubble-bg: #274c77;
+  --bubble-border: #A3D5FF;
+}
+
+/* =========================================================
+   RESET Y ESTILOS GENERALES
+   ========================================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--base-font-size);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-60);
+  color: var(--text-main);
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* =========================================================
+   HEADER Y NAVEGACIÓN (30% #A3D5FF)
+   ========================================================= */
+.site-header {
+  background-color: var(--surface-30);
+  border-bottom: 2px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  margin-left: 2rem;
+  gap: 1.5rem;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-main);
+  cursor: pointer;
+  padding: 0.35rem 0.25rem;
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  border-bottom-color: var(--text-main);
+}
+
+/* Controles A+, A-, Modo */
+.accessibility-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.acc-btn {
+  background-color: var(--accent-10);
+  color: var(--text-main);
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, filter 0.15s;
+}
+
+.acc-btn:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+.mode-dropdown {
+  position: relative;
+}
+
+.mode-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  background-color: var(--surface-30);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  list-style: none;
+  min-width: 135px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  z-index: 120;
+}
+
+.mode-menu.open {
+  display: block;
+}
+
+.mode-menu button {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.6rem 0.9rem;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mode-menu li:last-child button {
+  border-bottom: none;
+}
+
+.mode-menu button:hover,
+.mode-menu button.active-mode {
+  background-color: var(--accent-10);
+}
+
+/* Botón hamburguesa (oculto en escritorio) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 22px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: var(--text-main);
+  border-radius: 3px;
+  transition: 0.25s;
+}
+
+/* =========================================================
+   GLOBOS DE NOTIFICACIÓN (SPEECH BUBBLES)
+   ========================================================= */
+.speech-bubble {
+  display: none; /* Ocultos por defecto hasta interactuar */
+  position: relative;
+  background-color: var(--bubble-bg);
+  color: var(--text-main);
+  border: 2px solid var(--bubble-border);
+  border-radius: 12px;
+  padding: 0.65rem 1rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  animation: popIn 0.25s ease forwards;
+}
+
+.speech-bubble.visible {
+  display: inline-block;
+}
+
+/* Globo flotante para Modo Ajustado / A+ / A- (Imagen 3) */
+.floating-bubble {
+  position: fixed;
+  top: 76px;
+  right: 140px;
+  z-index: 200;
+}
+
+.floating-bubble::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  right: 22px;
+  border-width: 0 10px 10px;
+  border-style: solid;
+  border-color: var(--bubble-border) transparent;
+}
+
+/* Globo encima del botón Comparar (Imagen 1) */
+.bubble-top-right {
+  margin-bottom: 0.65rem;
+}
+
+.bubble-top-right::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  right: 24px;
+  border-width: 10px 10px 0;
+  border-style: solid;
+  border-color: var(--bubble-border) transparent;
+}
+
+/* Globo de confirmación en Citas (Imagen 2) */
+.bubble-cita {
+  margin-top: 1.5rem;
+  max-width: 390px;
+}
+
+.bubble-cita::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  bottom: 14px;
+  border-width: 8px 12px 8px 0;
+  border-style: solid;
+  border-color: transparent var(--bubble-border);
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================================================
+   CONTENIDO PRINCIPAL Y SECCIONES
+   ========================================================= */
+.main-content {
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.view-section {
+  display: none;
+}
+
+.view-section.active {
+  display: block;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 1.9rem;
+  margin-bottom: 2rem;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* Botones generales (10% #83C9F4) */
+.btn-primary {
+  background-color: var(--accent-10);
+  color: var(--text-main);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.65rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, filter 0.15s;
+}
+
+.btn-primary:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+.btn-large {
+  padding: 0.85rem 2.2rem;
+  font-size: 1.1rem;
+}
+
+.btn-secondary {
+  background-color: var(--surface-30);
+  color: var(--text-main);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   VISTA 3: INICIO
+   ========================================================= */
+.inicio-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.lead-text {
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.tutorial-prompt {
+  font-size: 1.1rem;
+}
+
+.link-action {
+  background: none;
+  border: none;
+  color: var(--text-main);
+  font-size: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.hero-card {
+  background-color: var(--surface-30);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+.hero-badge {
+  display: inline-block;
+  background-color: var(--accent-10);
+  border: 1.5px solid var(--border-color);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+
+.hero-card h2 {
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+}
+
+.hero-card ul {
+  list-style: none;
+  margin-bottom: 1.5rem;
+}
+
+.hero-card li {
+  margin-bottom: 0.6rem;
+  font-weight: 500;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+/* Caja tutorial */
+.tutorial-box {
+  margin-top: 1.5rem;
+  background-color: var(--surface-30);
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1.2rem;
+}
+
+.tutorial-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.tutorial-actions {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+/* =========================================================
+   VISTA 1: CLÍNICAS
+   ========================================================= */
+.clinicas-carousel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(240px, 1fr));
+  gap: 1.4rem;
+  overflow-x: auto;
+  padding-bottom: 0.75rem;
+}
+
+.clinic-card {
+  background-color: var(--surface-30);
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.clinic-card.selected {
+  box-shadow: 0 0 0 3px var(--accent-strong);
+}
+
+.clinic-image-box {
+  position: relative;
+  height: 155px;
+  background-color: var(--card-inner);
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  margin-bottom: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.clinic-placeholder-art {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.clinic-tag {
+  background-color: var(--accent-10);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Casilla en la esquina superior derecha */
+.checkbox-corner {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  cursor: pointer;
+}
+
+.checkbox-corner input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent-strong);
+  cursor: pointer;
+}
+
+.clinic-info h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.clinic-info p {
+  font-size: 0.92rem;
+  margin-bottom: 0.3rem;
+}
+
+.clinicas-footer-bar {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.helper-instruction {
+  max-width: 340px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.compare-action-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* Panel tabla comparativa */
+.comparison-panel {
+  margin-top: 2rem;
+  background-color: var(--surface-30);
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.comparison-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--card-inner);
+}
+
+.comparison-table th,
+.comparison-table td {
+  border: 1.5px solid var(--border-color);
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.comparison-table th {
+  background-color: var(--accent-10);
+}
+
+/* =========================================================
+   VISTA 2: CITAS
+   ========================================================= */
+.citas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.guide-heading {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.privacy-box {
+  background-color: var(--surface-30);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.privacy-box summary {
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 0.6rem;
+}
+
+.privacy-list {
+  padding-left: 1.2rem;
+  font-size: 0.95rem;
+}
+
+.privacy-list li {
+  margin-bottom: 0.45rem;
+}
+
+.citas-form {
+  background-color: var(--surface-30);
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.form-row label {
+  font-weight: 700;
+}
+
+.citas-form input,
+.citas-form select {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--card-inner);
+  color: var(--text-main);
+  font-size: 1rem;
+}
+
+.datetime-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.date-group,
+.time-group {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.date-group input,
+.time-group input {
+  width: 3.1rem;
+  text-align: center;
+  padding: 0.5rem 0.25rem;
+}
+
+#anio {
+  width: 4.3rem;
+}
+
+.dual-selects {
+  grid-template-columns: 1fr 1fr;
+}
+
+.sub-field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sub-field label {
+  min-width: 65px;
+}
+
+.error-msg {
+  color: #b91c1c;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  min-height: 1.2rem;
+}
+
+body.theme-dark .error-msg {
+  color: #fca5a5;
+}
+
+.form-submit-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* =========================================================
+   FOOTER (30% #A3D5FF)
+   ========================================================= */
+.site-footer {
+  background-color: var(--surface-30);
+  border-top: 2px solid var(--border-color);
+  margin-top: auto;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 2rem;
+}
+
+.footer-col h3,
+.footer-col h4 {
+  margin-bottom: 0.75rem;
+}
+
+.footer-col p {
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 0.45rem;
+}
+
+.footer-col a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-col a:hover {
+  text-decoration: underline;
+}
+
+.reclamaciones-badge {
+  display: inline-block;
+  background-color: var(--accent-10);
+  border: 1.5px solid var(--border-color);
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  margin-top: 0.25rem;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 0.9rem;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+   UTILIDADES Y MODAL
+   ========================================================= */
+.hidden {
+  display: none !important;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 300;
+}
+
+.modal-card {
+  background-color: var(--bg-60);
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  max-width: 520px;
+  width: 100%;
+  padding: 1.5rem;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+/* =========================================================
+   MEDIA QUERIES (RESPONSIVE + MENÚ HAMBURGUESA)
+   ========================================================= */
+@media (max-width: 900px) {
+  .clinicas-carousel {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .inicio-grid,
+  .citas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .floating-bubble {
+    right: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-wrapper {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-left: 0;
+    background-color: var(--surface-30);
+    border-bottom: 2px solid var(--border-color);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 1.5rem 1.5rem;
+    gap: 1.2rem;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  .nav-wrapper.open {
+    display: flex;
+  }
+
+  .main-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .nav-link {
+    width: 100%;
+    text-align: left;
+    padding: 0.5rem 0;
+  }
+
+  .accessibility-controls {
+    width: 100%;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .clinicas-carousel {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row,
+  .dual-selects {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .clinicas-footer-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .compare-action-wrapper {
+    align-items: stretch;
+  }
+}
